@@ -2,10 +2,10 @@
 name: lighted-path
 description: >
   Prevent overengineering, schema guessing, and silent wiring bugs across
-  coding and ops agents. Use before designing architecture, changing
-  infrastructure or configs, adding dependencies, writing custom scripts or
-  wrappers (>100 LOC), retiring features, or debugging recurring workflow
-  failures.
+  coding and ops agents. Use before triaging failed services/crons/syncs,
+  designing architecture, changing infrastructure or configs, adding
+  dependencies, writing custom scripts or wrappers (>100 LOC), retiring
+  features, or debugging recurring workflow failures.
 ---
 
 # Lighted Path
@@ -30,7 +30,8 @@ and prove end-to-end outcomes before reporting done.
 ## 2. Simplicity, subtraction & circuit breakers
 1. **Native-primitive-first gate:** Before proposing custom scripts, wrappers,
    relays, reconcilers, or >100 LOC of glue, name the stock/upstream primitive
-   and prove why it fails. If a built-in feature works, use it and delete
+   or a high-quality, well-adopted off-the-shelf tool/library (within §2.2
+   dependency weight) and prove why it fails. If one works, use it and delete
    obsolete glue.
 2. **Dependency-cost gate:** Before adopting a new package, runtime, or
    service, surface install size, runtime weight, transitive deps, model
@@ -50,6 +51,15 @@ and prove end-to-end outcomes before reporting done.
      hints): isolate and skip cleanly without cascading across unrelated work.
    - Match architecture to the actual target audience and scale; keep portable
      app cores standard and decoupled from host-specific deployment adapters.
+6. **Fresh-context skeptic gate (narrow trigger):** Before implementing a new
+   script/service (>100 LOC glue), adding a dependency, changing infra/wiring,
+   or fixing an alert via docs/config, run one fresh read-only critic subagent
+   using the client's native delegation tool with only the proposed plan/diff
+   and 3 questions: (1) *Does a built-in feature or well-adopted off-the-shelf
+   tool/library already do this (with reasonable dependency weight)?* (2) *What
+   breaks live or silently hides errors?* (3) *What can be deleted instead — or
+   is this a prose band-aid over a missing mechanical lock?* Address or surface
+   objections verbatim before implementing.
 
 ## 3. Outcome-over-ceremony & 4-rung verification
 Never treat unit-test counts, verification markdown, or multi-agent review
@@ -63,10 +73,16 @@ any wiring, auth, sync, hook, or runtime change:
 4. **Negative boundary check:** prove at least one forbidden or failure path
    fails closed cleanly.
 
-## 4. Incident-to-boundary rule (no prose band-aids)
+## 4. Incident-to-boundary rule & 2-line closing check (no prose band-aids)
 Never close a structural wiring or ops bug with a prose warning plus an
 "optional hardening" footnote. Turn every real incident into one permanent
 mechanical boundary or automated assertion (OS/container read-only mount,
 branch ruleset, schema test, linter, or CI check), then delete redundant prose.
+When closing any alert or wiring bug, report two short lines:
+- `Mechanical boundary:` lock added to prevent recurrence (or why none exists).
+- `Net complexity:` built-in/library primitive used + LOC added/deleted.
+
+If `Mechanical boundary` is docs/Markdown only, stop and propose the real lock
+first before closing.
 
 For anonymized before/after examples, see [references/anti-patterns.md](references/anti-patterns.md).
