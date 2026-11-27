@@ -63,8 +63,10 @@ any wiring, auth, sync, hook, or runtime change:
 4. **Negative boundary check:** prove at least one forbidden or failure path
    fails closed cleanly.
 
-## 4. Incident-to-assertion rule
-Turn every real wiring or ops bug into one permanent automated assertion (unit
-test, linter, or CI check) rather than adding more prose to `AGENTS.md`.
+## 4. Incident-to-boundary rule (no prose band-aids)
+Never close a structural wiring or ops bug with a prose warning plus an
+"optional hardening" footnote. Turn every real incident into one permanent
+mechanical boundary or automated assertion (OS/container read-only mount,
+branch ruleset, schema test, linter, or CI check), then delete redundant prose.
 
 For anonymized before/after examples, see [references/anti-patterns.md](references/anti-patterns.md).
