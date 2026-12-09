@@ -23,10 +23,10 @@ you need examples to sanity-check a design or diagnose a hardening spiral.
   retirement ceremony, or custom repair daemon while dead features stay in
   `HEAD`; infra balloons to >50× core logic and hundreds of passing mock tests
   mask zero clean live runs.
-- **After:** Trip the **3-Patch / 2-Run circuit breaker**, separate Tier-1
-  (fail-closed accounting/security) from Tier-2 (isolate-and-skip flaky feeds),
-  and execute a subtraction-first reset deleting dead code, docs, and tests in
-  the same PR.
+- **After:** Trip the **3-Patch / 2-Run circuit breaker**, classify component
+  criticality explicitly (using the companion `failure-tiers` skill when data
+  sources or SLAs are involved), and execute a subtraction-first reset deleting
+  dead code, docs, and tests in the same PR.
 
 ## 4. Green-washing & silent-failure masking
 - **Before:** Declaring deployment healthy from synthetic mocks, file
